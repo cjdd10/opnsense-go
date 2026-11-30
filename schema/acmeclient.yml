@@ -38,6 +38,13 @@ resources:
       - {name: DNSNsupdateServer, type: string, key: dns_nsupdate_server}
       - {name: DNSNsupdateZone, type: string, key: dns_nsupdate_zone}
       - {name: DNSNsupdateKey, type: string, key: dns_nsupdate_key}
+      # Cloudflare (dns_service dns_cf), API-token auth. Only fields the
+      # provider models belong here: every attr is sent on update, so an
+      # unmodelled one would be blanked. The legacy email + global key pair
+      # (dns_cf_email, dns_cf_key) is left out on purpose.
+      - {name: DNSCfToken, type: string, key: dns_cf_token}
+      - {name: DNSCfAccountID, type: string, key: dns_cf_account_id}
+      - {name: DNSCfZoneID, type: string, key: dns_cf_zone_id}
 
   - name: Action
     filename: action

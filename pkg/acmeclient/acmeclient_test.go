@@ -106,3 +106,52 @@ func TestValidationCarriesRFC2136KeyOnlyOnWrite(t *testing.T) {
 		t.Fatalf("AddValidation() = %q, %v", id, err)
 	}
 }
+
+func TestValidationCloudflareWireContract(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch r.URL.Path {
+		case "/api/acmeclient/validations/add":
+			var body map[string]map[string]any
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+				t.Fatal(err)
+			}
+			v := body["validation"]
+			if v["dns_service"] != "dns_cf" || v["dns_cf_token"] != "runtime-token" || v["dns_cf_zone_id"] != "zone-id" || v["dns_cf_account_id"] != "" {
+				t.Fatalf("unexpected validation body: %+v", v)
+			}
+			// The legacy email + global key pair is not modelled, so never sent.
+			for _, k := range []string{"dns_cf_email", "dns_cf_key"} {
+				if _, sent := v[k]; sent {
+					t.Fatalf("%s was sent: %+v", k, v)
+				}
+			}
+			_ = json.NewEncoder(w).Encode(map[string]any{"result": "saved", "uuid": "validation-id"})
+		case "/api/acmeclient/validations/get/validation-id":
+			_ = json.NewEncoder(w).Encode(map[string]any{"validation": map[string]any{
+				"enabled": "1", "name": "cloudflare", "method": acmeSelected("dns01"), "dns_service": acmeSelected("dns_cf"),
+				"dns_cf_token": "runtime-token", "dns_cf_account_id": "", "dns_cf_zone_id": "zone-id",
+			}})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	c := &Controller{Api: api.NewClient(api.Options{Uri: server.URL})}
+	ctx := context.Background()
+	id, err := c.AddValidation(ctx, &Validation{
+		Enabled: "1", Name: "cloudflare", Method: api.SelectedMap("dns01"), DNSService: api.SelectedMap("dns_cf"),
+		DNSCfToken: "runtime-token", DNSCfZoneID: "zone-id",
+	})
+	if err != nil || id != "validation-id" {
+		t.Fatalf("AddValidation() = %q, %v", id, err)
+	}
+	got, err := c.GetValidation(ctx, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.DNSService.String() != "dns_cf" || got.DNSCfToken != "runtime-token" || got.DNSCfZoneID != "zone-id" {
+		t.Fatalf("GetValidation() = %+v", got)
+	}
+}
