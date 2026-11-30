@@ -115,8 +115,55 @@ resources:
         type: string
         key: description
 
+  # OPNsense keeps query forwards and DNS-over-TLS servers in one list
+  # (dots.dot) and tells them apart by its `type` field, which the endpoint
+  # sets server-side whatever the request body says: add/setForward store
+  # type=forward, add/setDot store type=dot (the *Dot calls are routed to the
+  # *Forward actions with type=dot). So creating or updating needs the pair
+  # that matches the wanted type. Get and delete don't filter on type, so
+  # either pair reads or removes an entry of either kind. Same split as
+  # upstream browningluke/opnsense-go.
   - name: Forward
     filename: forward
+    monad: dot
+    endpoints:
+      create:
+        path: "/unbound/settings/addForward"
+        method: POST
+      read:
+        path: "/unbound/settings/getForward"
+        method: GET
+      update:
+        path: "/unbound/settings/setForward"
+        method: POST
+      delete:
+        path: "/unbound/settings/delForward"
+        method: POST
+      reconfigure:
+        path: "/unbound/service/reconfigure"
+        method: POST
+    attrs:
+      - name: Enabled
+        type: string
+        key: enabled
+      - name: Domain
+        type: string
+        key: domain
+      - name: Type
+        type: SelectedMap
+        key: type
+      - name: Server
+        type: string
+        key: server
+      - name: Port
+        type: string
+        key: port
+      - name: VerifyCN
+        type: string
+        key: verify
+
+  - name: Dot
+    filename: dot
     monad: dot
     endpoints:
       create:
