@@ -21,24 +21,28 @@ var BackendOpts = api.ReqOpts{
 // Data structs
 
 type Backend struct {
-	UUID                  string              `json:"uuid,omitempty"`
-	Enabled               string              `json:"enabled"`
-	Name                  string              `json:"name"`
-	Description           string              `json:"description,omitempty"`
-	HAPolicy              api.SelectedMap     `json:"ha_policy,omitempty"`
-	Mode                  api.SelectedMap     `json:"mode"`
-	Algorithm             api.SelectedMap     `json:"algorithm"`
-	StickinessPattern     api.SelectedMap     `json:"stickiness_pattern"`
-	ProxyProtocol         api.SelectedMap     `json:"proxyProtocol,omitempty"`
-	LinkedServers         api.SelectedMapList `json:"linkedServers"`
-	HealthCheckEnabled    string              `json:"healthCheckEnabled,omitempty"`
-	HealthCheck           api.SelectedMap     `json:"healthCheck,omitempty"`
-	HealthCheckProxyProto api.SelectedMap     `json:"healthCheckProxyProto,omitempty"`
-	CheckInterval         string              `json:"checkInterval,omitempty"`
-	CheckDownInterval     string              `json:"checkDownInterval,omitempty"`
-	HealthCheckFall       string              `json:"healthCheckFall,omitempty"`
-	HealthCheckRise       string              `json:"healthCheckRise,omitempty"`
-	CustomOptions         string              `json:"customOptions,omitempty"`
+	UUID                      string              `json:"uuid,omitempty"`
+	Enabled                   string              `json:"enabled"`
+	Name                      string              `json:"name"`
+	Description               string              `json:"description,omitempty"`
+	HAPolicy                  api.SelectedMap     `json:"ha_policy,omitempty"`
+	Mode                      api.SelectedMap     `json:"mode"`
+	Algorithm                 api.SelectedMap     `json:"algorithm"`
+	StickinessPattern         api.SelectedMap     `json:"stickiness_pattern"`
+	ProxyProtocol             api.SelectedMap     `json:"proxyProtocol,omitempty"`
+	LinkedServers             api.SelectedMapList `json:"linkedServers"`
+	HealthCheckEnabled        string              `json:"healthCheckEnabled,omitempty"`
+	HealthCheck               api.SelectedMap     `json:"healthCheck,omitempty"`
+	HealthCheckProxyProto     api.SelectedMap     `json:"healthCheckProxyProto,omitempty"`
+	CheckInterval             string              `json:"checkInterval,omitempty"`
+	CheckDownInterval         string              `json:"checkDownInterval,omitempty"`
+	HealthCheckFall           string              `json:"healthCheckFall,omitempty"`
+	HealthCheckRise           string              `json:"healthCheckRise,omitempty"`
+	CustomOptions             string              `json:"customOptions,omitempty"`
+	ForwardFor                string              `json:"forwardFor"`
+	ForwardedHeader           string              `json:"forwardedHeader"`
+	ForwardedHeaderParameters api.SelectedMapList `json:"forwardedHeaderParameters"`
+	LinkedErrorfiles          api.SelectedMapList `json:"linkedErrorfiles"`
 }
 
 // CRUD operations
