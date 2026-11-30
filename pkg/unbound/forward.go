@@ -9,10 +9,10 @@ import (
 )
 
 var ForwardOpts = api.ReqOpts{
-	Create:      api.Endpoint{Path: "/unbound/settings/addDot", Method: "POST"},
-	Read:        api.Endpoint{Path: "/unbound/settings/getDot", Method: "GET"},
-	Update:      api.Endpoint{Path: "/unbound/settings/setDot", Method: "POST"},
-	Delete:      api.Endpoint{Path: "/unbound/settings/delDot", Method: "POST"},
+	Create:      api.Endpoint{Path: "/unbound/settings/addForward", Method: "POST"},
+	Read:        api.Endpoint{Path: "/unbound/settings/getForward", Method: "GET"},
+	Update:      api.Endpoint{Path: "/unbound/settings/setForward", Method: "POST"},
+	Delete:      api.Endpoint{Path: "/unbound/settings/delForward", Method: "POST"},
 	Reconfigure: api.Endpoint{Path: "/unbound/service/reconfigure", Method: "POST"},
 	Monad:       "dot",
 }
