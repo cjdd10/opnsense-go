@@ -76,6 +76,16 @@ resources:
   - name: IPv4Mode
     type: SelectedMap
     key: type
+  # OPNsense 26.7.6+ (upstream's NetworkInterface model) names the IPv4 type
+  # `type4` (staticv4, dhcp, ...) and keeps `ipaddr`/`ipaddrv6` as CIDR with no
+  # `subnet`. Both shapes are kept, as AGENTS.md asks for renamed fields; the
+  # provider reads whichever is set. Never sent when empty, so APIs without
+  # it don't see it. The six option-list fields above and below are
+  # SelectedMap(List), which also accept the plain strings older APIs return.
+  - name: IPv4Type4
+    type: SelectedMap
+    key: type4
+    omitEmpty: true
   - name: DHCPHostname
     type: string
     key: dhcphostname
@@ -86,13 +96,13 @@ resources:
     type: string
     key: alias-subnet
   - name: DHCPRejectFrom
-    type: string
+    type: SelectedMapList
     key: dhcprejectfrom
   - name: IPv6Mode
     type: SelectedMap
     key: type6
   - name: DHCP6IAPDLength
-    type: string
+    type: SelectedMap
     key: dhcp6-ia-pd-len
   - name: DHCP6IAPDSendHint
     type: string
@@ -104,10 +114,10 @@ resources:
     type: string
     key: dhcp6usev4iface
   - name: DHCP6VLANPriority
-    type: string
+    type: SelectedMap
     key: dhcp6vlanprio
   - name: Track6Interface
-    type: string
+    type: SelectedMap
     key: track6-interface
   - name: Track6PrefixID
     type: string
@@ -122,7 +132,7 @@ resources:
     type: string
     key: subnet
   - name: IPv4Gateway
-    type: string
+    type: SelectedMap
     key: gateway
   - name: IPv6Address
     type: string
@@ -131,7 +141,7 @@ resources:
     type: string
     key: subnetv6
   - name: IPv6Gateway
-    type: string
+    type: SelectedMap
     key: gatewayv6
 - name: Vlan
   filename: vlan
