@@ -36,6 +36,12 @@ type ACL struct {
 	SSLHelloType  api.SelectedMap `json:"ssl_hello_type,omitempty"`
 	CustomACL     string          `json:"custom_acl,omitempty"`
 	Value         string          `json:"value,omitempty"`
+	Path          string          `json:"path,omitempty"`
+	PathBeg       string          `json:"path_beg,omitempty"`
+	PathEnd       string          `json:"path_end,omitempty"`
+	PathSub       string          `json:"path_sub,omitempty"`
+	PathReg       string          `json:"path_reg,omitempty"`
+	PathDir       string          `json:"path_dir,omitempty"`
 }
 
 // CRUD operations

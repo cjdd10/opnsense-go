@@ -35,6 +35,7 @@ type Frontend struct {
 	SSLDefaultCertificate api.SelectedMap     `json:"ssl_default_certificate,omitempty"`
 	CustomOptions         string              `json:"customOptions,omitempty"`
 	LinkedActions         api.SelectedMapList `json:"linkedActions"`
+	LinkedErrorfiles      api.SelectedMapList `json:"linkedErrorfiles"`
 }
 
 // CRUD operations

@@ -26,6 +26,8 @@ resources:
       - {name: SSLDefaultCertificate, type: SelectedMap, key: ssl_default_certificate, omitEmpty: true}
       - {name: CustomOptions, type: string, key: customOptions, omitEmpty: true}
       - {name: LinkedActions, type: SelectedMapList, key: linkedActions}
+      # Not omitEmpty: an empty list must be sent to unlink every error file.
+      - {name: LinkedErrorfiles, type: SelectedMapList, key: linkedErrorfiles}
 
   - name: Backend
     filename: backend
@@ -56,6 +58,31 @@ resources:
       - {name: HealthCheckFall, type: string, key: healthCheckFall, omitEmpty: true}
       - {name: HealthCheckRise, type: string, key: healthCheckRise, omitEmpty: true}
       - {name: CustomOptions, type: string, key: customOptions, omitEmpty: true}
+      # X-Forwarded-For and RFC 7239 Forwarded headers, and linked error files.
+      # Not omitEmpty: "0" and empty lists must reach OPNsense to clear them.
+      - {name: ForwardFor, type: string, key: forwardFor}
+      - {name: ForwardedHeader, type: string, key: forwardedHeader}
+      - {name: ForwardedHeaderParameters, type: SelectedMapList, key: forwardedHeaderParameters}
+      - {name: LinkedErrorfiles, type: SelectedMapList, key: linkedErrorfiles}
+
+  - name: Errorfile
+    filename: errorfile
+    monad: errorfile
+    endpoints:
+      create: {path: "/haproxy/settings/add_errorfile", method: POST}
+      read: {path: "/haproxy/settings/get_errorfile", method: GET}
+      update: {path: "/haproxy/settings/set_errorfile", method: POST}
+      delete: {path: "/haproxy/settings/del_errorfile", method: POST}
+      search: {path: "/haproxy/settings/search_errorfiles", method: POST}
+      reconfigure: {path: "/haproxy/service/reconfigure", method: POST}
+    attrs:
+      - {name: UUID, type: string, key: uuid, omitEmpty: true}
+      - {name: Name, type: string, key: name}
+      - {name: Description, type: string, key: description, omitEmpty: true}
+      # x200, x400, x403, x405, x408, x429, x500, x502, x503, x504.
+      - {name: Code, type: SelectedMap, key: code}
+      # The raw HTTP response HAProxy sends, status line and headers included.
+      - {name: Content, type: string, key: content}
 
   - name: Server
     filename: server
@@ -148,6 +175,14 @@ resources:
       - {name: SSLHelloType, type: SelectedMap, key: ssl_hello_type, omitEmpty: true}
       - {name: CustomACL, type: string, key: custom_acl, omitEmpty: true}
       - {name: Value, type: string, key: value, omitEmpty: true}
+      # Values for the path-based expressions (path, path_beg, ...): each
+      # expression keeps its value in the field of the same name.
+      - {name: Path, type: string, key: path, omitEmpty: true}
+      - {name: PathBeg, type: string, key: path_beg, omitEmpty: true}
+      - {name: PathEnd, type: string, key: path_end, omitEmpty: true}
+      - {name: PathSub, type: string, key: path_sub, omitEmpty: true}
+      - {name: PathReg, type: string, key: path_reg, omitEmpty: true}
+      - {name: PathDir, type: string, key: path_dir, omitEmpty: true}
 
   - name: Action
     filename: action
