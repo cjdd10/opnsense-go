@@ -24,7 +24,7 @@ func marshalToMap(t *testing.T, v any) map[string]any {
 // reach OPNsense: these fields are sent even when empty or "0".
 func TestBackendSendsForwardingAndEmptyErrorfiles(t *testing.T) {
 	got := marshalToMap(t, &Backend{
-		Name: "traefik", Mode: api.SelectedMap("http"), Algorithm: api.SelectedMap("source"),
+		Name: "app_backend", Mode: api.SelectedMap("http"), Algorithm: api.SelectedMap("source"),
 		ForwardFor: "0", ForwardedHeader: "1",
 		ForwardedHeaderParameters: api.SelectedMapList{"proto", "for"},
 		LinkedErrorfiles:          api.SelectedMapList{},
@@ -47,7 +47,7 @@ func TestFrontendSendsEmptyErrorfiles(t *testing.T) {
 }
 
 func TestErrorfileRoundTrip(t *testing.T) {
-	got := marshalToMap(t, &Errorfile{Name: "Not FQDN - 403", Code: api.SelectedMap("x403"), Content: "HTTP/1.1 403 Forbidden\r\n\r\n"})
+	got := marshalToMap(t, &Errorfile{Name: "Custom 403", Code: api.SelectedMap("x403"), Content: "HTTP/1.1 403 Forbidden\r\n\r\n"})
 	if got["code"] != "x403" || got["content"] != "HTTP/1.1 403 Forbidden\r\n\r\n" {
 		t.Fatalf("payload = %#v", got)
 	}
@@ -57,7 +57,7 @@ func TestErrorfileRoundTrip(t *testing.T) {
 
 	// OPNsense returns the code as an option list.
 	var read Errorfile
-	body := `{"name":"Not FQDN - 403","code":{"x200":{"value":"200","selected":0},"x403":{"value":"403","selected":1}},"content":"x"}`
+	body := `{"name":"Custom 403","code":{"x200":{"value":"200","selected":0},"x403":{"value":"403","selected":1}},"content":"x"}`
 	if err := json.Unmarshal([]byte(body), &read); err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ func TestErrorfileRoundTrip(t *testing.T) {
 }
 
 func TestACLSendsPathBegOnlyWhenSet(t *testing.T) {
-	got := marshalToMap(t, &ACL{Name: "find_acme_challenge", Expression: api.SelectedMap("path_beg"), PathBeg: "/.well-known/acme-challenge/"})
+	got := marshalToMap(t, &ACL{Name: "acme_challenge", Expression: api.SelectedMap("path_beg"), PathBeg: "/.well-known/acme-challenge/"})
 	if got["path_beg"] != "/.well-known/acme-challenge/" {
 		t.Fatalf("path_beg = %#v", got["path_beg"])
 	}
