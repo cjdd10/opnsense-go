@@ -28,6 +28,9 @@ type Validation struct {
 	DNSNsupdateServer string          `json:"dns_nsupdate_server"`
 	DNSNsupdateZone   string          `json:"dns_nsupdate_zone"`
 	DNSNsupdateKey    string          `json:"dns_nsupdate_key"`
+	DNSCfToken        string          `json:"dns_cf_token"`
+	DNSCfAccountID    string          `json:"dns_cf_account_id"`
+	DNSCfZoneID       string          `json:"dns_cf_zone_id"`
 }
 
 // CRUD operations
